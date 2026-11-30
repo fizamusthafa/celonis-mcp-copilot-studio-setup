@@ -2,7 +2,7 @@
 
 This guide shows how to create a Celonis MCP server and connect it to an agent with the prebuilt **Celonis MCP Server** connector.
 
-Team names, server IDs and other workspace-specific details have been replaced with placeholders. Two screenshots have been redacted. Screenshots credited to Celonis are linked from its documentation and require an internet connection; they show Celonis's own example environments, not your workspace.
+Team names, server IDs and other workspace-specific details have been replaced with placeholders. Screenshots from our own tenant have agent names, existing tools and timestamps redacted. Screenshots credited to Celonis are linked from its documentation and require an internet connection; they show Celonis's own example environments, not your workspace.
 
 ## Before you start
 
@@ -130,14 +130,28 @@ The **Authorization Code** flow is delegated: the connection acts with the Celon
 
 *The agent name has been redacted. Select the outlined **Build** tab. This preview portal address is separate from the agent's **Preview** testing tab.*
 
+In the new agent experience (Microsoft Copilot harness), the components panel is on the right of the **Build** page. Click the **Tools** row or its **+** to open **Add a tool**.
+
+![New agent experience components panel with the Tools row outlined](./images/new-harness-tools.png)
+
+*New agent experience: click the outlined **Tools** row (or the **+** at its right). The agent's existing tools have been redacted.*
+
 If the connector is missing, check the selected environment, preview availability, premium licensing and the organization's data policies. Opening the preview portal alone does not guarantee that a connector is enabled in every environment.
 
 ### 7. Select the prebuilt Celonis MCP tool
 
 1. In **Tools**, select **Add a tool** if the tool picker is not already open.
 2. Click the search box and type `Celonis`.
-3. In the results, select **Celonis MCP Server**, published by Celonis. Do not select **Celonis Information Retrieval**. Do not use the **Create new** Model Context Protocol option: that creates a custom tool rather than selecting the prebuilt connector.
-4. Open its connection setup and choose **Create new connection** when prompted.
+3. In the results, select **Celonis MCP Server**, published by Celonis. Do not select **Celonis Information Retrieval** or the trigger actions listed under the **Celonis** connector group. Do not use the **Create new** Model Context Protocol option or the **+ Add** button next to the search box: those create a custom tool rather than selecting the prebuilt connector.
+4. On the server's details page, select **Add**. In the standard experience, open its connection setup and choose **Create new connection** when prompted.
+
+![New agent experience Add a tool dialog with Celonis typed in the search box and the Celonis MCP Server result outlined](./images/new-harness-search-celonis.png)
+
+*New agent experience: (1) type `Celonis` in the search box, then (2) click the **Celonis MCP Server** result. The blurred results above it belong to a separate Celonis connector; ignore them.*
+
+![Celonis MCP Server details page in the new agent experience with the Add button outlined](./images/new-harness-celonis-add.png)
+
+*New agent experience: on the details page, select **Add**. This opens the connection form in step 8.*
 
 ![Standard Copilot Studio Add tool dialog with the Celonis MCP Server tile in the right column](https://developer.celonis.com/assets/mcp-add-tool.bf9cac31d260c1678a94a0d9b7e800f0ead3c09a600a084d43f5da3bf7fd6c0b.a6bd5218.png)
 
@@ -155,6 +169,10 @@ Enter the values from Part 1:
 | **Client Secret** | The corresponding OAuth client secret from step 4 |
 
 For a team URL such as `https://<team>.try.celonis.cloud`, **Team and Realm** is `<team>.try`. Include the realm, such as `.try` or `.eu-1`; omit `https://` and `.celonis.cloud`. Use the realm shown in your own team's URL.
+
+![New agent experience connection form with the four required fields and the Create button outlined](./images/new-harness-connection.png)
+
+*New agent experience: (1) fill in the four required fields, then (2) select **Create**. **Create** stays unavailable until every required field has a value. **Display name** is optional.*
 
 ![Connection form with MCP server URL, Team and Realm, Client ID and Client Secret fields](https://developer.celonis.com/assets/mcp-connect-to-mcp-server.cd8d84cf16ea7b054af1427009579f23731767facb1a7ef5c40fe0a11ce6594f.a6bd5218.png)
 
