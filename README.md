@@ -135,13 +135,13 @@ If the connector is missing, check the selected environment, preview availabilit
 ### 7. Select the prebuilt Celonis MCP tool
 
 1. In **Tools**, select **Add a tool** if the tool picker is not already open.
-2. Select **Model Context Protocol**, or search for `Celonis MCP Server`.
-3. Select **Celonis MCP Server**, published by Celonis. Do not select **Celonis Information Retrieval** or a separately built custom connector by mistake.
+2. Click the search box and type `Celonis`.
+3. In the results, select **Celonis MCP Server**, published by Celonis. Do not select **Celonis Information Retrieval**. Do not use the **Create new** Model Context Protocol option: that creates a custom tool rather than selecting the prebuilt connector.
 4. Open its connection setup and choose **Create new connection** when prompted.
 
-![Copilot Studio Add tool dialog with the Model Context Protocol category and Celonis MCP Server](https://developer.celonis.com/assets/mcp-add-tool.bf9cac31d260c1678a94a0d9b7e800f0ead3c09a600a084d43f5da3bf7fd6c0b.a6bd5218.png)
+![Standard Copilot Studio Add tool dialog with the Celonis MCP Server tile in the right column](https://developer.celonis.com/assets/mcp-add-tool.bf9cac31d260c1678a94a0d9b7e800f0ead3c09a600a084d43f5da3bf7fd6c0b.a6bd5218.png)
 
-*Celonis reference screenshot: choose the **Model Context Protocol** filter, then the **Celonis MCP Server** tile on the right.* [Source](https://developer.celonis.com/mcp-server-asset/integrations/msft-connector)
+*Celonis reference screenshot of the standard experience: select the **Celonis MCP Server** tile in the right column. The search box is empty in this image; your results will be filtered after you type `Celonis`. The new harness may look different.* [Source](https://developer.celonis.com/mcp-server-asset/integrations/msft-connector)
 
 ### 8. Create the connection and sign in
 
