@@ -42,7 +42,13 @@ In Copilot Studio, the tool's connection can use the maker's credentials (one sh
 4. Choose **Agent Tools (MCP)** or **MCP Server**. Give the asset a name and select the appropriate knowledge model when prompted.
 5. In the asset editor, select **Add Tools** and choose the tools the agent needs.
 
-A full process-mining scenario is not a prerequisite: an MCP server can expose configured tools over uploaded data, provided the required Celonis data and knowledge-model setup is in place.
+The data tools (such as `get_knowledge_model`, `search_data` and `load_data`) read through a knowledge model, so you need one if the agent should answer questions about your data. Process mining is not required: uploaded tables work, as long as they go through this chain:
+
+```text
+Data pool (uploaded files) -> Data model -> Knowledge model -> Agent Tools (MCP) asset
+```
+
+The knowledge model defines which records, attributes and KPIs the agent can see. Tools that only trigger actions, such as an Action Flow, do not read from it.
 
 ![Celonis package editor showing the new asset area, MCP server URL, Add Tools and Deploy controls](https://developer.celonis.com/assets/mcp-create-celonis-mcp.9843e1a83f12bc8a8e04d5051e7a0376176244ede6c85618d5fabe48630b1a04.a8ea4255.png)
 
