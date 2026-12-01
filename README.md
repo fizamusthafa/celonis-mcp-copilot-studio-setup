@@ -1,5 +1,7 @@
 # Connect a Celonis MCP server to Copilot Studio
 
+English | [日本語](./README.ja.md)
+
 This guide shows how to create a Celonis MCP server and connect it to an agent with the prebuilt **Celonis MCP Server** connector.
 
 Screenshots marked as Celonis reference screenshots come from the Celonis documentation.
@@ -17,6 +19,18 @@ Replace the placeholders below with values from your own team:
 | Celonis team URL | `https://<team>.<realm>.celonis.cloud` |
 | Team and Realm for the connector | `<team>.<realm>` |
 | MCP server URL | `https://<team>.<realm>.celonis.cloud/studio-copilot/api/v1/mcp-servers/mcp/<mcp-server-id>` |
+
+## How authentication works
+
+The connector uses OAuth 2.0 with the **Authorization Code** grant:
+
+1. You register an OAuth client in Celonis (step 4). Its client ID and secret identify Copilot Studio to Celonis. They do not grant access to data on their own.
+2. When the connection is created (step 8), Copilot Studio opens a Celonis sign-in window. A Celonis user signs in and approves the `mcp-asset.tools:execute` scope.
+3. Celonis redirects to `https://global.consent.azure-apim.net/redirect/celonismcpserver` with an authorization code. The connector exchanges it, using the client ID and secret, for an access token and a refresh token.
+4. Every MCP call runs as that Celonis user. The agent sees only what the user can see, and only on packages where the OAuth client has the **Use** permission (step 5).
+5. The refresh token keeps the connection working without signing in again until it expires or is revoked.
+
+In Copilot Studio, the tool's connection can use the maker's credentials (one shared Celonis sign-in) or end-user credentials (each user signs in to Celonis on first use). Choose this in the tool's settings after you add it.
 
 ## Part 1: In Celonis
 
