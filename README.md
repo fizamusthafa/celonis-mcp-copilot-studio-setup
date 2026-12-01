@@ -4,6 +4,8 @@ English | [日本語](./README.ja.md)
 
 This guide shows how to create a Celonis MCP server and connect it to an agent with the prebuilt **Celonis MCP Server** connector.
 
+Need a custom connector instead (for example, to name each connection)? See [Custom connector](./CUSTOM-CONNECTOR.md).
+
 Screenshots marked as Celonis reference screenshots come from the Celonis documentation.
 
 ## Before you start
@@ -166,7 +168,7 @@ In the new agent experience (Microsoft Copilot harness), the components panel is
 
 1. In **Tools**, select **Add a tool** if the tool picker is not already open.
 2. Click the search box and type `Celonis`.
-3. In the results, select **Celonis MCP Server**, published by Celonis. Do not select **Celonis Information Retrieval** or the trigger actions listed under the **Celonis** connector group. Do not use the **Create new** Model Context Protocol option or the **+ Add** button next to the search box: those create a custom tool rather than selecting the prebuilt connector.
+3. In the results, select **Celonis MCP Server**, published by Celonis. Do not select **Celonis Information Retrieval** or the trigger actions listed under the **Celonis** connector group. Do not use the **Create new** Model Context Protocol option or the **+ Add** button next to the search box: those create a custom tool rather than selecting the prebuilt connector. For the custom route, see [Custom connector](./CUSTOM-CONNECTOR.md).
 4. On the server's details page, select **Add**. In the standard experience, open its connection setup and choose **Create new connection** when prompted.
 
 ![New agent experience Add a tool dialog with Celonis typed in the search box and the Celonis MCP Server result outlined](./images/new-harness-search-celonis.png)

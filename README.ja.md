@@ -4,6 +4,8 @@
 
 このガイドでは、Celonis で MCP サーバーを作成し、事前構築済みの **Celonis MCP Server** コネクタを使って Copilot Studio のエージェントに接続する手順を説明します。
 
+代わりにカスタムコネクタが必要な場合(接続ごとに名前を付けたい場合など)は、[カスタムコネクタ](./CUSTOM-CONNECTOR.ja.md)を参照してください。
+
 画面の項目名はスクリーンショットと一致するよう英語表記のままにしています。「Celonis 参考スクリーンショット」と記載された画像は Celonis のドキュメントから引用しています。
 
 ## 事前準備
@@ -166,7 +168,7 @@ https://<team>.<realm>.celonis.cloud/studio-copilot/api/v1/mcp-servers/mcp/<mcp-
 
 1. ツールピッカーが開いていない場合は、**Tools** で **Add a tool** を選択します。
 2. 検索ボックスをクリックし、`Celonis` と入力します。
-3. 検索結果から、Celonis が公開している **Celonis MCP Server** を選択します。**Celonis Information Retrieval** や、**Celonis** コネクタグループの下に表示されるトリガーアクションは選択しないでください。**Create new** の Model Context Protocol オプションや検索ボックス横の **+ Add** ボタンも使用しないでください。これらは事前構築済みコネクタではなく、カスタムツールを作成します。
+3. 検索結果から、Celonis が公開している **Celonis MCP Server** を選択します。**Celonis Information Retrieval** や、**Celonis** コネクタグループの下に表示されるトリガーアクションは選択しないでください。**Create new** の Model Context Protocol オプションや検索ボックス横の **+ Add** ボタンも使用しないでください。これらは事前構築済みコネクタではなく、カスタムツールを作成します。カスタムの手順は[カスタムコネクタ](./CUSTOM-CONNECTOR.ja.md)を参照してください。
 4. サーバーの詳細ページで **Add** を選択します。標準エクスペリエンスでは、接続の設定を開き、求められたら **Create new connection** を選択します。
 
 ![検索ボックスに Celonis と入力され、Celonis MCP Server の結果が枠で囲まれた新しいエージェントエクスペリエンスの Add a tool ダイアログ](./images/new-harness-search-celonis.png)
