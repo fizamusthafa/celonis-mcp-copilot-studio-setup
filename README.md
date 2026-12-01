@@ -34,6 +34,19 @@ In Copilot Studio, the tool's connection can use the maker's credentials (one sh
 
 ## Part 1: In Celonis
 
+### 0. Create a knowledge model (if the dropdown shows None)
+
+When you create the MCP asset, the **Knowledge model** dropdown only lists knowledge models in the **same package**. If it shows **None**, the package has no knowledge model yet. Build one first:
+
+1. **Data pool.** In **Data Integration**, open or create a data pool and upload your files (**Data Jobs** or **File upload**). The tables must be loaded into the pool before you continue.
+2. **Data model.** In the data pool, select **Data models** > **New data model**, add the tables, and define the foreign keys between them. Process mining needs an activity table, but uploaded data without one works for MCP. Select **Load** and wait until the load finishes.
+3. **Package variable.** In **Studio**, open the package that will hold the MCP asset. Go to **Settings** > **Variables**, add a variable of type **Data model**, and point it at the data model from step 2.
+4. **Knowledge model.** In the same package, select **New asset** > **Knowledge model**. Choose type **Base** and select the data model variable from step 3. Celonis creates one record per table, with the columns as attributes.
+5. Optionally add KPIs and calculated attributes (PQL), and give every attribute a one-line description. The MCP server passes the descriptions to the agent, which uses them to pick the right field.
+6. Publish the package. The knowledge model now appears in the dropdown in step 1.
+
+If the knowledge model exists in a different package, either create the MCP asset in that package or create a new knowledge model in this one. You can't select a knowledge model from another package.
+
 ### 1. Create an MCP server asset
 
 1. Sign in to your Celonis team and select **Studio** in the left navigation.
